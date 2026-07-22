@@ -1,0 +1,14 @@
+[project]
+name = "turbo-polaroid"
+version = "1.0.0"
+description = "Turbo Polaroid - Automatic generator for Polaroid photos in 10x15 pairs"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pillow>=12.2.0",
+    "pyinstaller>=6.20.0",
+    "taskipy>=1.14.1",
+]
+
+[tool.taskipy.tasks]
+build = "pyinstaller --onefile --noconsole --icon=\"src/assets/icon.ico\" --add-data \"src/assets;assets\" -n \"Turbo Polaroid\" src/main.py"
