@@ -2,6 +2,10 @@ import os
 import sys
 import shutil
 from PIL import Image, ImageOps
+import pillow_avif
+from pillow_heif import register_heif_opener
+
+register_heif_opener()
 
 DPI = 300
 
@@ -22,7 +26,24 @@ MARGIN_X = 51
 MARGIN_Y = 61
 
 # Allowed image file extensions
-VALID_EXTENSIONS = ('.jpg', '.jpeg', '.png', '.webp', '.bmp')
+VALID_EXTENSIONS = (
+    '.jpg', '.jpeg', '.jpe',        # JPEG
+    '.png',                         # PNG
+    '.webp',                        # WebP
+    '.bmp', '.dib',                 # Bitmap
+    '.tiff', '.tif',                # TIFF
+    '.gif',                         # GIF
+    '.ico',                         # Ícones
+    '.ppm', '.pgm', '.pbm', '.pnm', # Formatos Netpbm
+    '.heic', '.heif',               # HEIF/HEIC (com plugin pillow-heif)
+    '.avif',                        # AVIF (com plugin pillow-avif)
+    '.jp2', '.j2k', '.jpf',         # JPEG 2000
+    '.psd',                         # Adobe Photoshop
+    '.eps',                         # Encapsulated PostScript
+    '.sgi',                         # SGI image format
+    '.tga', '.icns',                # TGA e Apple ICNS
+    '.msp', '.pcx'
+)
 
 def resource_path(relative_path):
     """Returns the absolute path to resources, working both in normal mode and inside the PyInstaller bundle."""
@@ -69,7 +90,7 @@ def assemble_polaroid(photo1_path, photo2_path, output_path, overlay_path=None):
 
     # Pastes the polaroids onto the base sheet
     sheet.paste(pol1.convert('RGBA'), (spacing_x, spacing_y))
-    sheet.paste(pol2.convert('RGBA'), (spacing_x * 2 + POLAROID_WIDTH, spacing_y))
+    sheet.paste(pol2.convert('RGBA'), (spacing_x * 2 + POLAROID_WIDTH + 6, spacing_y))
 
     # Applies the transparent overlay on top of everything using alpha composite
     if overlay_path and os.path.exists(overlay_path):
